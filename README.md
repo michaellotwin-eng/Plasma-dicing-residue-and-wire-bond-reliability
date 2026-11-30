@@ -55,3 +55,7 @@ python -m pip install -r requirements.txt
 python analyze_chemistry.py
 python analyze_strength.py
 ```
+
+## License
+
+The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The cited experiment, published measurements and third-party materials retain their respective source terms.
