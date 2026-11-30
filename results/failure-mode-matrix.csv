@@ -1,0 +1,7 @@
+exposure,test,scope,force_evidence,fracture_evidence,engineering_interpretation,source
+Initial,pull,all flows,Group force plots,Wire-neck breakage in all reported cases,The wire reached its breaking load before pad separation,Slide 14
+108 h dry heat,shear,coating 2 flash,Reported increase in force dispersion,Peeling became more prevalent,Inspect pad adhesion where scatter first widens,Slide 15
+217 h dry heat,pull,coating 2 flash,Mean pull values described as aligned with blade,Peeling outliers across six of seven settings,Setting coverage cannot determine the fraction of affected bonds,Slide 16
+217 h dry heat,shear,coating 2 flash HH+10%,Mean 21.55 gf versus blade 20.87 gf,Peeling predominant,An above-reference mean coexisted with pad damage,Slide 16 and Table V
+217 h dry heat,shear,coating 2 flash LH,Mean 27.23 gf versus blade 24.21 gf,Peeling predominant,Examine the exposed pad and opposing fracture surface,Slide 16 and Table V
+24 h humidity,shear,all flows and settings,All observed minima above 10.3 gf,100% shear within aluminum and 0% peeling reported,Short humidity exposure produced a different fracture outcome from dry heat,Slide 17

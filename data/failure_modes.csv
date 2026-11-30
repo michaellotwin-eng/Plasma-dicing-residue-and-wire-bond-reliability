@@ -1,0 +1,10 @@
+slide,stress,duration_h,test,process,setting,evidence,observation
+14,initial,0,pull,all,all,reported percentage,100% wire-neck breakage
+15,dry_heat,108,pull,all,all,reported category,Wire-neck breakage across samples
+15,dry_heat,108,shear,coating2_flash,across settings,reported trend,More peeling and greater dispersion
+16,dry_heat,217,pull,all,across settings,reported category,Wire-neck breakage predominates
+16,dry_heat,217,pull,coating2_flash,6 of 7 settings,setting count,Peeling outliers affected six settings
+16,dry_heat,217,pull,blade,unspecified,reported category,Small-area peeling also observed on reference
+16,dry_heat,217,shear,all,across settings,reported category,No low-force shear failures reported
+16,dry_heat,217,shear,coating2_flash,HH+10% and LH,reported category,Peeling predominated for these two settings
+17,humidity,24,shear,all,all,reported percentages,100% aluminum shear and 0% peeling in each group

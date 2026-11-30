@@ -1,0 +1,12 @@
+source_slide,panel,process,method,c_at_pct,n_at_pct,o_at_pct,f_at_pct,reported_f_o
+10,screen,reference,EDX,15.8,22,57.1,5.2,0.09
+10,screen,coating1,EDX,35.64,12.42,46.63,5.31,0.11
+10,screen,coating2_untreated,EDX,16.67,4.61,55.33,23.39,0.42
+10,screen,coating2_oxygen5min,EDX,23.74,2.25,69.31,4.7,0.07
+10,screen,coating2_flash,EDX,49.5,3.7,40,6.9,0.17
+11,methods,reference,EDX,15.8,22,57.1,5.2,0.09
+11,methods,reference,XPS,35.77,,40.97,2.64,0.06
+11,methods,coating1,EDX,36.1,11.6,47.3,4.9,0.10
+11,methods,coating1,XPS,54.3,,36,2,0.06
+11,methods,coating2_flash,EDX,49.5,3.7,40,6.9,0.17
+11,methods,coating2_flash,XPS,52.5,,34.9,5.2,0.15

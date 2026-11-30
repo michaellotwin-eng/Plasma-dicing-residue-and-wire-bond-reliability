@@ -1,0 +1,8 @@
+setting,bonding_force,ultrasonic_drive,source
+LL-10%,low limit minus 10%,low limit minus 10%,IMAPS slide 13
+LL,low limit,low limit,IMAPS slide 13
+NN,center,center,IMAPS slide 13
+HH,high limit,high limit,IMAPS slide 13
+HH+10%,high limit plus 10%,high limit plus 10%,IMAPS slide 13
+LH,low limit,high limit,IMAPS slide 13
+HL,high limit,low limit,IMAPS slide 13
