@@ -1,0 +1,5 @@
+process,stress,settings,median_change_gf,omit_one_min_gf,omit_one_max_gf
+coating1,dry_heat,7,0.61000,0.49500,1.06000
+coating1,humidity,7,0.42000,0.34500,0.45500
+coating2_flash,dry_heat,7,3.03000,2.51000,3.55000
+coating2_flash,humidity,7,0.52000,0.39000,0.58500

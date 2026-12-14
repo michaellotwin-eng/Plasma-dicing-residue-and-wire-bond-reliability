@@ -27,6 +27,11 @@ def compare():
     joined = joined.merge(initial, on=["process", "setting"], suffixes=("", "_initial"), validate="many_to_one")
     joined["delta_vs_blade_gf"] = joined.mean_gf - joined.mean_gf_blade
     joined["delta_vs_initial_gf"] = joined.mean_gf - joined.mean_gf_initial
+    # Remove any gap already present at the same bonding setting before aging.
+    initial_gap = joined.loc[joined.stress.eq("initial"), ["process", "setting", "delta_vs_blade_gf"]]
+    joined = joined.merge(initial_gap.rename(columns={"delta_vs_blade_gf": "initial_gap_gf"}),
+                          on=["process", "setting"], validate="many_to_one")
+    joined["change_in_gap_gf"] = joined.delta_vs_blade_gf - joined.initial_gap_gf
     joined["sd_ratio_vs_blade"] = joined.sd_gf / joined.sd_gf_blade
     joined["sd_ratio_vs_initial"] = joined.sd_gf / joined.sd_gf_initial
     joined["observed_min_margin_gf"] = joined.min_gf - joined.minimum_requirement_gf
@@ -87,6 +92,15 @@ def main():
         smallest_observed_margin_gf=("observed_min_margin_gf","min"),
     )
     summary.to_csv(OUT/"setting-summary.csv",float_format="%.5f")
+    aged = data.loc[data.process.ne("blade") & data.stress.ne("initial")]
+    records = []
+    for (process, stress), group in aged.groupby(["process", "stress"]):
+        change = group.set_index("setting").change_in_gap_gf
+        omitted = [change.drop(setting).median() for setting in change.index]
+        records.append(dict(process=process, stress=stress, settings=len(change),
+                            median_change_gf=change.median(),
+                            omit_one_min_gf=min(omitted), omit_one_max_gf=max(omitted)))
+    pd.DataFrame(records).to_csv(OUT/"aging-contrast.csv", index=False, float_format="%.5f")
     draw_chart(data, OUT/"matched-strength.pdf")
 
 

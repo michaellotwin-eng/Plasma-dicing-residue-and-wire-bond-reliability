@@ -13,6 +13,10 @@ This study examines fluorine and oxygen on aluminum bond pads after silicon plas
 
 At the two dry-heat settings with predominant shear-test peeling, coating 2 exceeded the matched blade mean by 0.68 gf (HH+10%) and 3.02 gf (LH). After humidity exposure, the smallest observed margin above the 10.3 gf requirement was 5.31 gf. The scope of each failure observation is recorded separately for pull and shear. [Matched differences](results/matched-strength.csv) · [Across-setting summaries](results/setting-summary.csv) · [Force and fracture observations](results/failure-mode-matrix.csv) · [Comparison plot](results/matched-strength.pdf)
 
+## How much did the difference change during aging?
+
+Subtracting the initial plasma-minus-blade gap from the aged gap at each setting accounts for differences already present before exposure. After dry heat, the median shift was **+0.61 gf for coating 1 and +3.03 gf for coating 2 with flash**. Omitting each setting in turn gave +0.50 to +1.06 gf and +2.51 to +3.55 gf, respectively. The shift measures relative force changes between destructive-test groups. A positive shift can coexist with pad peeling. [Aging contrasts and omitted-setting ranges](results/aging-contrast.csv)
+
 ## Sources and experimental unit
 
 Hopkins and colleagues reported the same experiment in two formats. The directly accessible conference presentation supplies the surface data, humidity results, and failure observations. The indexed extended abstract supplies exact baseline and dry-heat summaries. The publisher redirect prevented direct visual verification of the extended-abstract PDF. Table V values were checked against its indexed numerical text. Every numerical temperature-humidity entry in the working dataset was taken from the presentation. The primary and secondary sources can be inspected independently.
@@ -32,6 +36,8 @@ In the coating 2 screen, untreated pads had 23.39 at.% F and 55.33 at.% O. After
 
 In the matched comparison, coating 1 had reported F/O ratios of 0.10 by EDX and 0.06 by XPS. For coating 2 with the flash treatment, the corresponding ratios were 0.17 and 0.15. The product criterion was strictly below 0.15. The displayed XPS atomic percentages give 5.2/34.9 = 0.1490, but those inputs were themselves rounded. The published precision therefore leaves the XPS classification unresolved. Coating and post-treatment varied together, and the chemistry measurements carry no per-bond identifier.
 
+Allowing half a unit in the last recorded digit of each atomic percentage gives a coating 2 flash XPS ratio range of **0.14735 to 0.15065**. It straddles the strict 0.15 cutoff. EDX remains above the cutoff for that flow, and both methods remain below it for coating 1. The bounds vary numerator and denominator in opposite directions and assume rounding to the precision stored in the CSV. They describe rounding sensitivity only. [Ratio bounds](results/surface-ratios.csv)
+
 ## Data dictionary and audit
 
 | File | Row definition and units |
@@ -48,7 +54,7 @@ The original mixed settings appear in the order HL, LH in the abstract and LH, H
 
 ## Reproduce
 
-Run the commands below with Python 3.12 from the repository root. The scripts regenerate both plots and three numerical result tables. The fracture observations are a curated interpretation of the source. The notebook executes the same scripts and displays their results.
+Run the commands below with Python 3.12 from the repository root. The scripts regenerate both plots and four numerical result tables. The fracture observations are a curated interpretation of the source. The notebook executes the same scripts and displays their results.
 
 ```shell
 python -m pip install -r requirements.txt

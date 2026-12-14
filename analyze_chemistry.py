@@ -1,5 +1,6 @@
 """Recalculate surface ratios and draw the comparison for the matched tests."""
 import csv
+from decimal import Decimal
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -11,6 +12,24 @@ OUT = ROOT / "results"
 LIMIT = 0.15
 
 
+def ratio_bounds(fluorine, oxygen):
+    """Allow half a unit in the last digit retained for each atomic percentage."""
+    f, o = Decimal(fluorine), Decimal(oxygen)
+    df = Decimal(1).scaleb(f.as_tuple().exponent) / 2
+    do = Decimal(1).scaleb(o.as_tuple().exponent) / 2
+    if o <= do or f < 0:
+        raise ValueError("Expected nonnegative F and a positive lower oxygen bound")
+    lower = max(0, f - df) / (o + do)
+    upper = (f + df) / (o - do)
+    if upper < Decimal(str(LIMIT)):
+        decision = "below"
+    elif lower >= Decimal(str(LIMIT)):
+        decision = "at or above"
+    else:
+        decision = "unresolved"
+    return f"{lower:.6f}", f"{upper:.6f}", decision
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     with (ROOT / "data/chemistry.csv").open(newline="") as source:
@@ -19,6 +38,9 @@ def main():
         row["calculated_f_o"] = f"{float(row['f_at_pct']) / float(row['o_at_pct']):.5f}"
         reported = float(row["reported_f_o"])
         row["reported_vs_limit"] = "below" if reported < LIMIT else "above" if reported > LIMIT else "at boundary"
+        row["rounding_low"], row["rounding_high"], row["rounding_vs_limit"] = ratio_bounds(
+            row["f_at_pct"], row["o_at_pct"]
+        )
     with (OUT / "surface-ratios.csv").open("w", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=rows[0].keys())
         writer.writeheader()
