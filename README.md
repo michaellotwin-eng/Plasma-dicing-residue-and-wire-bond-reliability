@@ -65,3 +65,5 @@ python analyze_strength.py
 ## License
 
 The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The cited experiment, published measurements and third-party materials retain their respective source terms.
+
+<!-- Summary of plasma dicing residue and wire-bond reliability. -->
