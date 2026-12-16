@@ -13,7 +13,7 @@ This study examines fluorine and oxygen on aluminum bond pads after silicon plas
 
 At the two dry-heat settings with predominant shear-test peeling, coating 2 exceeded the matched blade mean by 0.68 gf (HH+10%) and 3.02 gf (LH). After humidity exposure, the smallest observed margin above the 10.3 gf requirement was 5.31 gf. The scope of each failure observation is recorded separately for pull and shear. [Matched differences](results/matched-strength.csv) · [Across-setting summaries](results/setting-summary.csv) · [Force and fracture observations](results/failure-mode-matrix.csv) · [Comparison plot](results/matched-strength.pdf)
 
-## How much did the difference change during aging?
+## Effect of aging on the shear force difference
 
 Subtracting the initial plasma-minus-blade gap from the aged gap at each setting accounts for differences already present before exposure. After dry heat, the median shift was **+0.61 gf for coating 1 and +3.03 gf for coating 2 with flash**. Omitting each setting in turn gave +0.50 to +1.06 gf and +2.51 to +3.55 gf, respectively. The shift measures relative force changes between destructive-test groups. A positive shift can coexist with pad peeling. [Aging contrasts and omitted-setting ranges](results/aging-contrast.csv)
 
